@@ -10,6 +10,6 @@ export class CartPage {
   }
 
   async open(): Promise<void> {
-    await this.page.goto('/cart');
+    await this.page.goto('cart');
   }
 }

@@ -5,12 +5,12 @@ export class CataloguePage {
   readonly catalogueItems: Locator;
 
   constructor(private readonly page: Page) {
-    this.searchInput = page.getByRole('searchbox');
+    this.searchInput = page.getByRole('textbox', { name: 'Search name or SKU' });
     this.catalogueItems = page.getByRole('article');
   }
 
   async open(): Promise<void> {
-    await this.page.goto('/');
+    await this.page.goto('catalogue');
   }
 
   async search(term: string): Promise<void> {

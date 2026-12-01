@@ -8,6 +8,6 @@ export class StatementPage {
   }
 
   async open(): Promise<void> {
-    await this.page.goto('/statements');
+    await this.page.goto('statements');
   }
 }

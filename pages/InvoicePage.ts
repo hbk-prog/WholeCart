@@ -10,6 +10,6 @@ export class InvoicePage {
   }
 
   async open(): Promise<void> {
-    await this.page.goto('/invoices');
+    await this.page.goto('invoices');
   }
 }

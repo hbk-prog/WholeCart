@@ -12,6 +12,6 @@ export class CheckoutPage {
   }
 
   async open(): Promise<void> {
-    await this.page.goto('/checkout');
+    await this.page.goto('checkout');
   }
 }

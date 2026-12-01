@@ -10,6 +10,6 @@ export class OrderHistoryPage {
   }
 
   async open(): Promise<void> {
-    await this.page.goto('/orders');
+    await this.page.goto('orders');
   }
 }

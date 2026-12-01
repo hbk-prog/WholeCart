@@ -12,6 +12,6 @@ export class OperatorSettingsPage {
   }
 
   async open(): Promise<void> {
-    await this.page.goto('/operator/settings');
+    await this.page.goto('operator/settings');
   }
 }

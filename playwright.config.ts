@@ -13,7 +13,7 @@ export default defineConfig({
   workers: 1,
   reporter: [['html', { outputFolder: 'reports/playwright' }], ['list']],
   use: {
-    baseURL: process.env.BASE_URL ?? 'http://13.200.185.1/c/nataraj-916b49',
+    baseURL: `${(process.env.BASE_URL ?? 'http://13.200.185.1/c/nataraj-916b49').replace(/\/$/, '')}/`,
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
   },

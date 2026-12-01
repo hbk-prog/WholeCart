@@ -11,7 +11,7 @@ export class LoginPage {
     this.submitButton = page.getByRole('button', { name: 'Log in' });
   }
 
-  async open(): Promise<void> { await this.page.goto('/login'); }
+  async open(): Promise<void> { await this.page.goto('login'); }
   async login(username: string, password: string): Promise<void> {
     await this.username.fill(username);
     await this.password.fill(password);
