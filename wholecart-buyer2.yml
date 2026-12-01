@@ -1,0 +1,224 @@
+- generic [active] [ref=f3e1]:
+  - banner [ref=f3e2]:
+    - link "WholeCart" [ref=f3e3] [cursor=pointer]:
+      - /url: /c/nataraj-916b49/
+    - navigation [ref=f3e4]:
+      - link "Catalogue" [ref=f3e5] [cursor=pointer]:
+        - /url: /c/nataraj-916b49/catalogue
+      - link "Cart" [ref=f3e6] [cursor=pointer]:
+        - /url: /c/nataraj-916b49/cart
+      - link "Orders" [ref=f3e7] [cursor=pointer]:
+        - /url: /c/nataraj-916b49/orders
+      - link "Invoices" [ref=f3e8] [cursor=pointer]:
+        - /url: /c/nataraj-916b49/invoices
+      - link "Statements" [ref=f3e9] [cursor=pointer]:
+        - /url: /c/nataraj-916b49/statements
+      - link "Brief" [ref=f3e10] [cursor=pointer]:
+        - /url: /c/nataraj-916b49/docs/brief
+      - link "Design doc" [ref=f3e11] [cursor=pointer]:
+        - /url: /c/nataraj-916b49/docs/design
+      - link "Release notes" [ref=f3e12] [cursor=pointer]:
+        - /url: /c/nataraj-916b49/docs/release-notes
+      - link "API" [ref=f3e13] [cursor=pointer]:
+        - /url: /c/nataraj-916b49/api-docs
+      - generic [ref=f3e14]: Café Dosa Corner
+      - link "Log out" [ref=f3e15] [cursor=pointer]:
+        - /url: /c/nataraj-916b49/logout
+  - main [ref=f3e16]:
+    - heading "Catalogue" [level=1] [ref=f3e17]
+    - generic [ref=f3e18]:
+      - textbox "Search name or SKU" [ref=f3e19]
+      - combobox [ref=f3e20]:
+        - option "All categories" [selected]
+        - option "Grains"
+        - option "Oils"
+        - option "Spices"
+        - option "Dairy"
+        - option "Beverages"
+        - option "Aerated Drinks"
+        - option "Snacks"
+        - option "Cleaning"
+      - button "Search" [ref=f3e21] [cursor=pointer]
+    - paragraph [ref=f3e22]: 538 products. Prices exclude tax.
+    - table [ref=f3e23]:
+      - rowgroup [ref=f3e24]:
+        - row [ref=f3e25]:
+          - columnheader "SKU" [ref=f3e26]
+          - columnheader "Product" [ref=f3e27]
+          - columnheader "Category" [ref=f3e28]
+          - columnheader "Piece" [ref=f3e29]
+          - columnheader "Case" [ref=f3e30]
+          - columnheader "Tax" [ref=f3e31]
+      - rowgroup [ref=f3e32]:
+        - row [ref=f3e33]:
+          - cell "SKU-0256" [ref=f3e34]
+          - cell "Chef's Cardamom" [ref=f3e35]
+          - cell "Spices" [ref=f3e37]
+          - cell "₹210.00" [ref=f3e38]
+          - cell "24 × ₹4636.80" [ref=f3e39]
+          - cell "5%" [ref=f3e40]
+        - row [ref=f3e41]:
+          - cell "SKU-0059" [ref=f3e42]
+          - cell "Chef's Chana Dal" [ref=f3e43]
+          - cell "Grains" [ref=f3e45]
+          - cell "₹210.00" [ref=f3e46]
+          - cell "24 × ₹4636.80" [ref=f3e47]
+          - cell "5%" [ref=f3e48]
+        - row [ref=f3e49]:
+          - cell "SKU-0449" [ref=f3e50]
+          - cell "Chef's Club Soda" [ref=f3e51]
+          - cell "Aerated Drinks" [ref=f3e53]
+          - cell "₹89.00" [ref=f3e54]
+          - cell "6 × ₹491.28" [ref=f3e55]
+          - cell "18%" [ref=f3e56]
+        - row [ref=f3e57]:
+          - cell "SKU-0384" [ref=f3e58]
+          - cell "Chef's Cold Coffee" [ref=f3e59]
+          - cell "Beverages" [ref=f3e61]
+          - cell "₹62.75" [ref=f3e62]
+          - cell "6 × ₹346.38" [ref=f3e63]
+          - cell "18%" [ref=f3e64]
+        - row [ref=f3e65]:
+          - cell "SKU-0507" [ref=f3e66]
+          - cell "Chef's Cookies" [ref=f3e67]
+          - cell "Snacks" [ref=f3e69]
+          - cell "₹24.00" [ref=f3e70]
+          - cell "6 × ₹132.48" [ref=f3e71]
+          - cell "18%" [ref=f3e72]
+        - row [ref=f3e73]:
+          - cell "SKU-0206" [ref=f3e74]
+          - cell "Chef's Coriander Powder" [ref=f3e75]
+          - cell "Spices" [ref=f3e77]
+          - cell "₹24.00" [ref=f3e78]
+          - cell "24 × ₹529.92" [ref=f3e79]
+          - cell "5%" [ref=f3e80]
+        - row [ref=f3e81]:
+          - cell "SKU-0535" [ref=f3e82]
+          - cell "Chef's Floor Cleaner" [ref=f3e83]
+          - cell "Cleaning" [ref=f3e85]
+          - cell "₹62.75" [ref=f3e86]
+          - cell "12 × ₹692.76" [ref=f3e87]
+          - cell "18%" [ref=f3e88]
+        - row [ref=f3e89]:
+          - cell "SKU-0324" [ref=f3e90]
+          - cell "Chef's Fresh Cream" [ref=f3e91]
+          - cell "Dairy" [ref=f3e93]
+          - cell "₹365.00" [ref=f3e94]
+          - cell "12 × ₹4029.60" [ref=f3e95]
+          - cell "5%" [ref=f3e96]
+        - row [ref=f3e97]:
+          - cell "SKU-0558" [ref=f3e98]
+          - cell "Chef's Garbage Bags" [ref=f3e99]
+          - cell "Cleaning" [ref=f3e101]
+          - cell "₹210.00" [ref=f3e102]
+          - cell "24 × ₹4636.80" [ref=f3e103]
+          - cell "18%" [ref=f3e104]
+        - row [ref=f3e105]:
+          - cell "SKU-0310" [ref=f3e106]
+          - cell "Chef's Ghee" [ref=f3e107]
+          - cell "Dairy" [ref=f3e109]
+          - cell "₹45.00" [ref=f3e110]
+          - cell "12 × ₹496.80" [ref=f3e111]
+          - cell "5%" [ref=f3e112]
+        - row [ref=f3e113]:
+          - cell "SKU-0428" [ref=f3e114]
+          - cell "Chef's Ginger Ale" [ref=f3e115]
+          - cell "Aerated Drinks" [ref=f3e117]
+          - cell "₹45.00" [ref=f3e118]
+          - cell "12 × ₹496.80" [ref=f3e119]
+          - cell "18%" [ref=f3e120]
+        - row [ref=f3e121]:
+          - cell "SKU-0139" [ref=f3e122]
+          - cell "Chef's Groundnut Oil" [ref=f3e123]
+          - cell "Oils" [ref=f3e125]
+          - cell "₹18.00" [ref=f3e126]
+          - cell "12 × ₹198.72" [ref=f3e127]
+          - cell "5%" [ref=f3e128]
+        - row [ref=f3e129]:
+          - cell "SKU-0541" [ref=f3e130]
+          - cell "Chef's Hand Wash" [ref=f3e131]
+          - cell "Cleaning" [ref=f3e133]
+          - cell "₹62.75" [ref=f3e134]
+          - cell "6 × ₹346.38" [ref=f3e135]
+          - cell "18%" [ref=f3e136]
+        - row [ref=f3e137]:
+          - cell "SKU-0388" [ref=f3e138]
+          - cell "Chef's Iced Tea" [ref=f3e139]
+          - cell "Beverages" [ref=f3e141]
+          - cell "₹62.75" [ref=f3e142]
+          - cell "12 × ₹692.76" [ref=f3e143]
+          - cell "18%" [ref=f3e144]
+        - row [ref=f3e145]:
+          - cell "SKU-0268" [ref=f3e146]
+          - cell "Chef's Kitchen King Masala" [ref=f3e147]
+          - cell "Spices" [ref=f3e149]
+          - cell "₹365.00" [ref=f3e150]
+          - cell "6 × ₹2014.80" [ref=f3e151]
+          - cell "5%" [ref=f3e152]
+        - row [ref=f3e153]:
+          - cell "SKU-0080" [ref=f3e154]
+          - cell "Chef's Maida" [ref=f3e155]
+          - cell "Grains" [ref=f3e157]
+          - cell "₹89.00" [ref=f3e158]
+          - cell "6 × ₹491.28" [ref=f3e159]
+          - cell "5%" [ref=f3e160]
+        - row [ref=f3e161]:
+          - cell "SKU-0350" [ref=f3e162]
+          - cell "Chef's Mango Juice" [ref=f3e163]
+          - cell "Beverages" [ref=f3e165]
+          - cell "₹45.00" [ref=f3e166]
+          - cell "24 × ₹993.60" [ref=f3e167]
+          - cell "18%" [ref=f3e168]
+        - row [ref=f3e169]:
+          - cell "SKU-0090" [ref=f3e170]
+          - cell "Chef's Rava" [ref=f3e171]
+          - cell "Grains" [ref=f3e173]
+          - cell "₹120.00" [ref=f3e174]
+          - cell "6 × ₹662.40" [ref=f3e175]
+          - cell "5%" [ref=f3e176]
+        - row [ref=f3e177]:
+          - cell "SKU-0204" [ref=f3e178]
+          - cell "Chef's Red Chilli Powder" [ref=f3e179]
+          - cell "Spices" [ref=f3e181]
+          - cell "₹133.33" [ref=f3e182]
+          - cell "6 × ₹735.98" [ref=f3e183]
+          - cell "5%" [ref=f3e184]
+        - row [ref=f3e185]:
+          - cell "SKU-0168" [ref=f3e186]
+          - cell "Chef's Rice Bran Oil" [ref=f3e187]
+          - cell "Oils" [ref=f3e189]
+          - cell "₹133.33" [ref=f3e190]
+          - cell "6 × ₹735.98" [ref=f3e191]
+          - cell "5%" [ref=f3e192]
+        - row [ref=f3e193]:
+          - cell "SKU-0013" [ref=f3e194]
+          - cell "Chef's Sona Masoori Rice" [ref=f3e195]
+          - cell "Grains" [ref=f3e197]
+          - cell "₹249.99" [ref=f3e198]
+          - cell "12 × ₹2759.89" [ref=f3e199]
+          - cell "5%" [ref=f3e200]
+        - row [ref=f3e201]:
+          - cell "SKU-0132" [ref=f3e202]
+          - cell "Chef's Sunflower Oil" [ref=f3e203]
+          - cell "Oils" [ref=f3e205]
+          - cell "₹365.00" [ref=f3e206]
+          - cell "24 × ₹8059.20" [ref=f3e207]
+          - cell "5%" [ref=f3e208]
+        - row [ref=f3e209]:
+          - cell "SKU-0574" [ref=f3e210]
+          - cell "Chef's Tissue Rolls" [ref=f3e211]
+          - cell "Cleaning" [ref=f3e213]
+          - cell "₹49.50" [ref=f3e214]
+          - cell "12 × ₹546.48" [ref=f3e215]
+          - cell "18%" [ref=f3e216]
+        - row [ref=f3e217]:
+          - cell "SKU-0035" [ref=f3e218]
+          - cell "Chef's Toor Dal" [ref=f3e219]
+          - cell "Grains" [ref=f3e221]
+          - cell "₹120.00" [ref=f3e222]
+          - cell "6 × ₹662.40" [ref=f3e223]
+          - cell "5%" [ref=f3e224]
+    - paragraph [ref=f3e225]:
+      - text: Page 1 of 23
+      - link "Next" [ref=f3e226] [cursor=pointer]:
+        - /url: "?category=&page=2"

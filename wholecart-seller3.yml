@@ -1,0 +1,55 @@
+- generic [active] [ref=f11e1]:
+  - banner [ref=f11e2]:
+    - link "WholeCart" [ref=f11e3] [cursor=pointer]:
+      - /url: /c/nataraj-916b49/
+    - navigation [ref=f11e4]:
+      - link "Orders" [ref=f11e5] [cursor=pointer]:
+        - /url: /c/nataraj-916b49/seller/orders
+      - link "Products" [ref=f11e6] [cursor=pointer]:
+        - /url: /c/nataraj-916b49/seller/products
+      - link "Refunds" [ref=f11e7] [cursor=pointer]:
+        - /url: /c/nataraj-916b49/seller/refunds
+      - link "Brief" [ref=f11e8] [cursor=pointer]:
+        - /url: /c/nataraj-916b49/docs/brief
+      - link "Design doc" [ref=f11e9] [cursor=pointer]:
+        - /url: /c/nataraj-916b49/docs/design
+      - link "Release notes" [ref=f11e10] [cursor=pointer]:
+        - /url: /c/nataraj-916b49/docs/release-notes
+      - link "API" [ref=f11e11] [cursor=pointer]:
+        - /url: /c/nataraj-916b49/api-docs
+      - generic [ref=f11e12]: Coastal Beverages
+      - link "Log out" [ref=f11e13] [cursor=pointer]:
+        - /url: /c/nataraj-916b49/logout
+  - main [ref=f11e14]:
+    - heading "Orders" [level=1] [ref=f11e15]
+    - table [ref=f11e16]:
+      - rowgroup [ref=f11e17]:
+        - row [ref=f11e18]:
+          - columnheader "Order number" [ref=f11e19]
+          - columnheader "Buyer" [ref=f11e20]
+          - columnheader "Delivery slot" [ref=f11e21]
+          - columnheader "Status" [ref=f11e22]
+          - columnheader "Total" [ref=f11e23]
+          - columnheader "Actions" [ref=f11e24]
+      - rowgroup [ref=f11e25]:
+        - row [ref=f11e26]:
+          - cell "WC-01010-1" [ref=f11e27]
+          - cell "Spice Route Kitchen" [ref=f11e28]
+          - cell "2026-12-02 08:00–11:00" [ref=f11e29]
+          - cell "cancelled" [ref=f11e30]
+          - cell "₹4619.70" [ref=f11e31]
+          - cell [ref=f11e32]
+        - row [ref=f11e33]:
+          - cell "WC-01006-1" [ref=f11e34]
+          - cell "शर्मा भोजनालय" [ref=f11e35]
+          - cell "2026-11-21 11:00–14:00" [ref=f11e36]
+          - cell "delivered" [ref=f11e37]
+          - cell "₹3462.95" [ref=f11e38]
+          - cell [ref=f11e39]
+        - row [ref=f11e40]:
+          - cell "WC-01003-1" [ref=f11e41]
+          - cell "Café Dosa Corner" [ref=f11e42]
+          - cell "2026-11-12 11:00–14:00" [ref=f11e43]
+          - cell "delivered" [ref=f11e44]
+          - cell "₹3830.00" [ref=f11e45]
+          - cell [ref=f11e46]

@@ -1,0 +1,595 @@
+- generic [ref=f1e4]:
+  - generic [ref=f1e7]:
+    - generic [ref=f1e8]:
+      - heading "WholeCart API 1.0 OAS 3.1" [level=1] [ref=f1e9]:
+        - text: WholeCart API
+        - generic [ref=f1e10]:
+          - generic [ref=f1e11]: "1.0"
+          - generic [ref=f1e13]: OAS 3.1
+      - link "/c/nataraj-916b49/openapi.json" [ref=f1e15] [cursor=pointer]:
+        - /url: /c/nataraj-916b49/openapi.json
+    - paragraph [ref=f1e19]:
+      - text: B2B marketplace for restaurants. Authenticate with POST /api/login, then send
+      - code [ref=f1e20]: "Authorization: Bearer <token>"
+      - text: . Seller partner API uses the
+      - code [ref=f1e21]: X-Api-Key
+      - text: header.
+  - generic [ref=f1e25]:
+    - text: Servers
+    - combobox [ref=f1e28]:
+      - option "/c/nataraj-916b49" [selected]
+  - main [ref=f1e29]:
+    - generic [ref=f1e32]:
+      - generic [ref=f1e34]:
+        - heading [level=3] [ref=f1e35] [cursor=pointer]:
+          - link "auth" [ref=f1e36]:
+            - /url: "#/auth"
+          - button "Collapse operation" [expanded] [ref=f1e37]
+        - generic [ref=f1e41]:
+          - generic [ref=f1e44] [cursor=pointer]:
+            - button "POST /api/login Api Login" [ref=f1e45]:
+              - generic [ref=f1e46]: POST
+              - generic [ref=f1e47]:
+                - link "/api/login" [ref=f1e49]:
+                  - /url: "#/auth/api_login_api_login_post"
+                - generic [ref=f1e51]: Api Login
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - button "post /api/login" [ref=f1e52]
+          - generic [ref=f1e57] [cursor=pointer]:
+            - button "GET /api/me Api Me" [ref=f1e58]:
+              - generic [ref=f1e59]: GET
+              - generic [ref=f1e60]:
+                - link "/api/me" [ref=f1e62]:
+                  - /url: "#/auth/api_me_api_me_get"
+                - generic [ref=f1e64]: Api Me
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - button "get /api/me" [ref=f1e65]
+      - generic [ref=f1e69]:
+        - heading [level=3] [ref=f1e70] [cursor=pointer]:
+          - link "catalogue" [ref=f1e71]:
+            - /url: "#/catalogue"
+          - button "Collapse operation" [expanded] [ref=f1e72]
+        - generic [ref=f1e76]:
+          - generic [ref=f1e79] [cursor=pointer]:
+            - button "GET /api/categories Api Categories" [ref=f1e80]:
+              - generic [ref=f1e81]: GET
+              - generic [ref=f1e82]:
+                - link "/api/categories" [ref=f1e84]:
+                  - /url: "#/catalogue/api_categories_api_categories_get"
+                - generic [ref=f1e86]: Api Categories
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - button "get /api/categories" [ref=f1e87]
+          - generic [ref=f1e92] [cursor=pointer]:
+            - button "GET /api/products Api Products" [ref=f1e93]:
+              - generic [ref=f1e94]: GET
+              - generic [ref=f1e95]:
+                - link "/api/products" [ref=f1e97]:
+                  - /url: "#/catalogue/api_products_api_products_get"
+                - generic [ref=f1e99]: Api Products
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - button "get /api/products" [ref=f1e100]
+          - generic [ref=f1e105] [cursor=pointer]:
+            - 'button "GET /api/products/{pid} Api Product" [ref=f1e106]':
+              - generic [ref=f1e107]: GET
+              - generic [ref=f1e108]:
+                - 'link "/api/products/{pid}" [ref=f1e110]':
+                  - /url: "#/catalogue/api_product_api_products__pid__get"
+                - generic [ref=f1e112]: Api Product
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - 'button "get /api/products/{pid}" [ref=f1e113]'
+      - generic [ref=f1e117]:
+        - heading [level=3] [ref=f1e118] [cursor=pointer]:
+          - link "cart & orders" [ref=f1e119]:
+            - /url: "#/cart%20&%20orders"
+          - button "Collapse operation" [expanded] [ref=f1e120]
+        - generic [ref=f1e124]:
+          - generic [ref=f1e127] [cursor=pointer]:
+            - button "GET /api/cart Api Cart" [ref=f1e128]:
+              - generic [ref=f1e129]: GET
+              - generic [ref=f1e130]:
+                - link "/api/cart" [ref=f1e132]:
+                  - /url: "#/cart%20&%20orders/api_cart_api_cart_get"
+                - generic [ref=f1e134]: Api Cart
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - button "get /api/cart" [ref=f1e135]
+          - generic [ref=f1e140] [cursor=pointer]:
+            - button "POST /api/cart/items Api Cart Add" [ref=f1e141]:
+              - generic [ref=f1e142]: POST
+              - generic [ref=f1e143]:
+                - link "/api/cart/items" [ref=f1e145]:
+                  - /url: "#/cart%20&%20orders/api_cart_add_api_cart_items_post"
+                - generic [ref=f1e147]: Api Cart Add
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - button "post /api/cart/items" [ref=f1e148]
+          - generic [ref=f1e153] [cursor=pointer]:
+            - button "PUT /api/cart/items Api Cart Set" [ref=f1e154]:
+              - generic [ref=f1e155]: PUT
+              - generic [ref=f1e156]:
+                - link "/api/cart/items" [ref=f1e158]:
+                  - /url: "#/cart%20&%20orders/api_cart_set_api_cart_items_put"
+                - generic [ref=f1e160]: Api Cart Set
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - button "put /api/cart/items" [ref=f1e161]
+          - generic [ref=f1e166] [cursor=pointer]:
+            - button "DELETE /api/cart/items Api Cart Del" [ref=f1e167]:
+              - generic [ref=f1e168]: DELETE
+              - generic [ref=f1e169]:
+                - link "/api/cart/items" [ref=f1e171]:
+                  - /url: "#/cart%20&%20orders/api_cart_del_api_cart_items_delete"
+                - generic [ref=f1e173]: Api Cart Del
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - button "delete /api/cart/items" [ref=f1e174]
+          - generic [ref=f1e179] [cursor=pointer]:
+            - button "GET /api/slots Api Slots" [ref=f1e180]:
+              - generic [ref=f1e181]: GET
+              - generic [ref=f1e182]:
+                - link "/api/slots" [ref=f1e184]:
+                  - /url: "#/cart%20&%20orders/api_slots_api_slots_get"
+                - generic [ref=f1e186]: Api Slots
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - button "get /api/slots" [ref=f1e187]
+          - generic [ref=f1e192] [cursor=pointer]:
+            - button "GET /api/orders Api Orders" [ref=f1e193]:
+              - generic [ref=f1e194]: GET
+              - generic [ref=f1e195]:
+                - link "/api/orders" [ref=f1e197]:
+                  - /url: "#/cart%20&%20orders/api_orders_api_orders_get"
+                - generic [ref=f1e199]: Api Orders
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - button "get /api/orders" [ref=f1e200]
+          - generic [ref=f1e205] [cursor=pointer]:
+            - button "POST /api/orders Api Checkout" [ref=f1e206]:
+              - generic [ref=f1e207]: POST
+              - generic [ref=f1e208]:
+                - link "/api/orders" [ref=f1e210]:
+                  - /url: "#/cart%20&%20orders/api_checkout_api_orders_post"
+                - generic [ref=f1e212]: Api Checkout
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - button "post /api/orders" [ref=f1e213]
+          - generic [ref=f1e218] [cursor=pointer]:
+            - 'button "GET /api/orders/{oid} Api Order" [ref=f1e219]':
+              - generic [ref=f1e220]: GET
+              - generic [ref=f1e221]:
+                - 'link "/api/orders/{oid}" [ref=f1e223]':
+                  - /url: "#/cart%20&%20orders/api_order_api_orders__oid__get"
+                - generic [ref=f1e225]: Api Order
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - 'button "get /api/orders/{oid}" [ref=f1e226]'
+          - generic [ref=f1e231] [cursor=pointer]:
+            - 'button "PATCH /api/orders/{oid} Api Change" [ref=f1e232]':
+              - generic [ref=f1e233]: PATCH
+              - generic [ref=f1e234]:
+                - 'link "/api/orders/{oid}" [ref=f1e236]':
+                  - /url: "#/cart%20&%20orders/api_change_api_orders__oid__patch"
+                - generic [ref=f1e238]: Api Change
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - 'button "patch /api/orders/{oid}" [ref=f1e239]'
+          - generic [ref=f1e244] [cursor=pointer]:
+            - 'button "POST /api/orders/{oid}/cancel Api Cancel" [ref=f1e245]':
+              - generic [ref=f1e246]: POST
+              - generic [ref=f1e247]:
+                - 'link "/api/orders/{oid}/cancel" [ref=f1e249]':
+                  - /url: "#/cart%20&%20orders/api_cancel_api_orders__oid__cancel_post"
+                - generic [ref=f1e251]: Api Cancel
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - 'button "post /api/orders/{oid}/cancel" [ref=f1e252]'
+          - generic [ref=f1e257] [cursor=pointer]:
+            - 'button "POST /api/orders/{oid}/redelivery Api Redelivery" [ref=f1e258]':
+              - generic [ref=f1e259]: POST
+              - generic [ref=f1e260]:
+                - 'link "/api/orders/{oid}/redelivery" [ref=f1e262]':
+                  - /url: "#/cart%20&%20orders/api_redelivery_api_orders__oid__redelivery_post"
+                - generic [ref=f1e264]: Api Redelivery
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - 'button "post /api/orders/{oid}/redelivery" [ref=f1e265]'
+          - generic [ref=f1e270] [cursor=pointer]:
+            - 'button "POST /api/orders/{oid}/reorder Api Reorder" [ref=f1e271]':
+              - generic [ref=f1e272]: POST
+              - generic [ref=f1e273]:
+                - 'link "/api/orders/{oid}/reorder" [ref=f1e275]':
+                  - /url: "#/cart%20&%20orders/api_reorder_api_orders__oid__reorder_post"
+                - generic [ref=f1e277]: Api Reorder
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - 'button "post /api/orders/{oid}/reorder" [ref=f1e278]'
+      - generic [ref=f1e282]:
+        - heading [level=3] [ref=f1e283] [cursor=pointer]:
+          - link "refunds & exchanges" [ref=f1e284]:
+            - /url: "#/refunds%20&%20exchanges"
+          - button "Collapse operation" [expanded] [ref=f1e285]
+        - generic [ref=f1e289]:
+          - generic [ref=f1e292] [cursor=pointer]:
+            - 'button "POST /api/orders/{oid}/refunds Api Refund" [ref=f1e293]':
+              - generic [ref=f1e294]: POST
+              - generic [ref=f1e295]:
+                - 'link "/api/orders/{oid}/refunds" [ref=f1e297]':
+                  - /url: "#/refunds%20&%20exchanges/api_refund_api_orders__oid__refunds_post"
+                - generic [ref=f1e299]: Api Refund
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - 'button "post /api/orders/{oid}/refunds" [ref=f1e300]'
+          - generic [ref=f1e305] [cursor=pointer]:
+            - 'button "GET /api/orders/{oid}/refunds Api Refunds" [ref=f1e306]':
+              - generic [ref=f1e307]: GET
+              - generic [ref=f1e308]:
+                - 'link "/api/orders/{oid}/refunds" [ref=f1e310]':
+                  - /url: "#/refunds%20&%20exchanges/api_refunds_api_orders__oid__refunds_get"
+                - generic [ref=f1e312]: Api Refunds
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - 'button "get /api/orders/{oid}/refunds" [ref=f1e313]'
+      - generic [ref=f1e317]:
+        - heading [level=3] [ref=f1e318] [cursor=pointer]:
+          - link "invoices & statements" [ref=f1e319]:
+            - /url: "#/invoices%20&%20statements"
+          - button "Collapse operation" [expanded] [ref=f1e320]
+        - generic [ref=f1e324]:
+          - generic [ref=f1e327] [cursor=pointer]:
+            - button "GET /api/invoices Api Invoices" [ref=f1e328]:
+              - generic [ref=f1e329]: GET
+              - generic [ref=f1e330]:
+                - link "/api/invoices" [ref=f1e332]:
+                  - /url: "#/invoices%20&%20statements/api_invoices_api_invoices_get"
+                - generic [ref=f1e334]: Api Invoices
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - button "get /api/invoices" [ref=f1e335]
+          - generic [ref=f1e340] [cursor=pointer]:
+            - 'button "GET /api/invoices/{iid} Api Invoice" [ref=f1e341]':
+              - generic [ref=f1e342]: GET
+              - generic [ref=f1e343]:
+                - 'link "/api/invoices/{iid}" [ref=f1e345]':
+                  - /url: "#/invoices%20&%20statements/api_invoice_api_invoices__iid__get"
+                - generic [ref=f1e347]: Api Invoice
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - 'button "get /api/invoices/{iid}" [ref=f1e348]'
+          - generic [ref=f1e353] [cursor=pointer]:
+            - 'button "GET /api/statements/{month} Api Statement" [ref=f1e354]':
+              - generic [ref=f1e355]: GET
+              - generic [ref=f1e356]:
+                - 'link "/api/statements/{month}" [ref=f1e358]':
+                  - /url: "#/invoices%20&%20statements/api_statement_api_statements__month__get"
+                - generic [ref=f1e360]: Api Statement
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - 'button "get /api/statements/{month}" [ref=f1e361]'
+      - generic [ref=f1e365]:
+        - heading [level=3] [ref=f1e366] [cursor=pointer]:
+          - link "inquiries" [ref=f1e367]:
+            - /url: "#/inquiries"
+          - button "Collapse operation" [expanded] [ref=f1e368]
+        - generic [ref=f1e372]:
+          - generic [ref=f1e375] [cursor=pointer]:
+            - button "GET /api/inquiries Api Inquiries" [ref=f1e376]:
+              - generic [ref=f1e377]: GET
+              - generic [ref=f1e378]:
+                - link "/api/inquiries" [ref=f1e380]:
+                  - /url: "#/inquiries/api_inquiries_api_inquiries_get"
+                - generic [ref=f1e382]: Api Inquiries
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - button "get /api/inquiries" [ref=f1e383]
+          - generic [ref=f1e388] [cursor=pointer]:
+            - button "POST /api/inquiries Api Inquiry" [ref=f1e389]:
+              - generic [ref=f1e390]: POST
+              - generic [ref=f1e391]:
+                - link "/api/inquiries" [ref=f1e393]:
+                  - /url: "#/inquiries/api_inquiry_api_inquiries_post"
+                - generic [ref=f1e395]: Api Inquiry
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - button "post /api/inquiries" [ref=f1e396]
+      - generic [ref=f1e400]:
+        - heading [level=3] [ref=f1e401] [cursor=pointer]:
+          - link "seller" [ref=f1e402]:
+            - /url: "#/seller"
+          - button "Collapse operation" [expanded] [ref=f1e403]
+        - generic [ref=f1e407]:
+          - generic [ref=f1e410] [cursor=pointer]:
+            - button "GET /api/seller/orders Api Seller Orders" [ref=f1e411]:
+              - generic [ref=f1e412]: GET
+              - generic [ref=f1e413]:
+                - link "/api/seller/orders" [ref=f1e415]:
+                  - /url: "#/seller/api_seller_orders_api_seller_orders_get"
+                - generic [ref=f1e417]: Api Seller Orders
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - button "get /api/seller/orders" [ref=f1e418]
+          - generic [ref=f1e423] [cursor=pointer]:
+            - 'button "GET /api/seller/orders/{oid} Api Seller Order" [ref=f1e424]':
+              - generic [ref=f1e425]: GET
+              - generic [ref=f1e426]:
+                - 'link "/api/seller/orders/{oid}" [ref=f1e428]':
+                  - /url: "#/seller/api_seller_order_api_seller_orders__oid__get"
+                - generic [ref=f1e430]: Api Seller Order
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - 'button "get /api/seller/orders/{oid}" [ref=f1e431]'
+          - generic [ref=f1e436] [cursor=pointer]:
+            - 'button "POST /api/seller/orders/{oid}/{action} Api Seller Action" [ref=f1e437]':
+              - generic [ref=f1e438]: POST
+              - generic [ref=f1e439]:
+                - 'link "/api/seller/orders/{oid}/{action}" [ref=f1e441]':
+                  - /url: "#/seller/api_seller_action_api_seller_orders__oid___action__post"
+                - generic [ref=f1e443]: Api Seller Action
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - 'button "post /api/seller/orders/{oid}/{action}" [ref=f1e444]'
+          - generic [ref=f1e449] [cursor=pointer]:
+            - button "GET /api/seller/products Api Seller Products" [ref=f1e450]:
+              - generic [ref=f1e451]: GET
+              - generic [ref=f1e452]:
+                - link "/api/seller/products" [ref=f1e454]:
+                  - /url: "#/seller/api_seller_products_api_seller_products_get"
+                - generic [ref=f1e456]: Api Seller Products
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - button "get /api/seller/products" [ref=f1e457]
+          - generic [ref=f1e462] [cursor=pointer]:
+            - 'button "PUT /api/seller/products/{pid} Api Seller Product" [ref=f1e463]':
+              - generic [ref=f1e464]: PUT
+              - generic [ref=f1e465]:
+                - 'link "/api/seller/products/{pid}" [ref=f1e467]':
+                  - /url: "#/seller/api_seller_product_api_seller_products__pid__put"
+                - generic [ref=f1e469]: Api Seller Product
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - 'button "put /api/seller/products/{pid}" [ref=f1e470]'
+          - generic [ref=f1e475] [cursor=pointer]:
+            - button "POST /api/seller/products/import Api Import" [ref=f1e476]:
+              - generic [ref=f1e477]: POST
+              - generic [ref=f1e478]:
+                - link "/api/seller/products/import" [ref=f1e480]:
+                  - /url: "#/seller/api_import_api_seller_products_import_post"
+                - generic [ref=f1e482]: Api Import
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - button "post /api/seller/products/import" [ref=f1e483]
+          - generic [ref=f1e488] [cursor=pointer]:
+            - button "GET /api/seller/refunds Api Seller Refunds" [ref=f1e489]:
+              - generic [ref=f1e490]: GET
+              - generic [ref=f1e491]:
+                - link "/api/seller/refunds" [ref=f1e493]:
+                  - /url: "#/seller/api_seller_refunds_api_seller_refunds_get"
+                - generic [ref=f1e495]: Api Seller Refunds
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - button "get /api/seller/refunds" [ref=f1e496]
+          - generic [ref=f1e501] [cursor=pointer]:
+            - 'button "POST /api/seller/refunds/{rid}/{decision} Api Seller Refund" [ref=f1e502]':
+              - generic [ref=f1e503]: POST
+              - generic [ref=f1e504]:
+                - 'link "/api/seller/refunds/{rid}/{decision}" [ref=f1e506]':
+                  - /url: "#/seller/api_seller_refund_api_seller_refunds__rid___decision__post"
+                - generic [ref=f1e508]: Api Seller Refund
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - 'button "post /api/seller/refunds/{rid}/{decision}" [ref=f1e509]'
+          - generic [ref=f1e514] [cursor=pointer]:
+            - button "GET /api/seller/profile Api Seller Profile" [ref=f1e515]:
+              - generic [ref=f1e516]: GET
+              - generic [ref=f1e517]:
+                - link "/api/seller/profile" [ref=f1e519]:
+                  - /url: "#/seller/api_seller_profile_api_seller_profile_get"
+                - generic [ref=f1e521]: Api Seller Profile
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - button "get /api/seller/profile" [ref=f1e522]
+          - generic [ref=f1e527] [cursor=pointer]:
+            - button "POST /api/sellers/register Api Register" [ref=f1e528]:
+              - generic [ref=f1e529]: POST
+              - generic [ref=f1e530]:
+                - link "/api/sellers/register" [ref=f1e532]:
+                  - /url: "#/seller/api_register_api_sellers_register_post"
+                - generic [ref=f1e534]: Api Register
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - button "post /api/sellers/register" [ref=f1e535]
+      - generic [ref=f1e539]:
+        - heading [level=3] [ref=f1e540] [cursor=pointer]:
+          - link "operator" [ref=f1e541]:
+            - /url: "#/operator"
+          - button "Collapse operation" [expanded] [ref=f1e542]
+        - generic [ref=f1e546]:
+          - generic [ref=f1e549] [cursor=pointer]:
+            - button "GET /api/admin/settings Api Settings" [ref=f1e550]:
+              - generic [ref=f1e551]: GET
+              - generic [ref=f1e552]:
+                - link "/api/admin/settings" [ref=f1e554]:
+                  - /url: "#/operator/api_settings_api_admin_settings_get"
+                - generic [ref=f1e556]: Api Settings
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - button "get /api/admin/settings" [ref=f1e557]
+          - generic [ref=f1e562] [cursor=pointer]:
+            - button "PUT /api/admin/settings Api Settings Put" [ref=f1e563]:
+              - generic [ref=f1e564]: PUT
+              - generic [ref=f1e565]:
+                - link "/api/admin/settings" [ref=f1e567]:
+                  - /url: "#/operator/api_settings_put_api_admin_settings_put"
+                - generic [ref=f1e569]: Api Settings Put
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - button "put /api/admin/settings" [ref=f1e570]
+          - generic [ref=f1e575] [cursor=pointer]:
+            - button "GET /api/admin/sellers Api Admin Sellers" [ref=f1e576]:
+              - generic [ref=f1e577]: GET
+              - generic [ref=f1e578]:
+                - link "/api/admin/sellers" [ref=f1e580]:
+                  - /url: "#/operator/api_admin_sellers_api_admin_sellers_get"
+                - generic [ref=f1e582]: Api Admin Sellers
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - button "get /api/admin/sellers" [ref=f1e583]
+          - generic [ref=f1e588] [cursor=pointer]:
+            - 'button "POST /api/admin/sellers/{sid}/approve Api Admin Approve" [ref=f1e589]':
+              - generic [ref=f1e590]: POST
+              - generic [ref=f1e591]:
+                - 'link "/api/admin/sellers/{sid}/approve" [ref=f1e593]':
+                  - /url: "#/operator/api_admin_approve_api_admin_sellers__sid__approve_post"
+                - generic [ref=f1e595]: Api Admin Approve
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - 'button "post /api/admin/sellers/{sid}/approve" [ref=f1e596]'
+          - generic [ref=f1e601] [cursor=pointer]:
+            - button "GET /api/admin/buyers Api Admin Buyers" [ref=f1e602]:
+              - generic [ref=f1e603]: GET
+              - generic [ref=f1e604]:
+                - link "/api/admin/buyers" [ref=f1e606]:
+                  - /url: "#/operator/api_admin_buyers_api_admin_buyers_get"
+                - generic [ref=f1e608]: Api Admin Buyers
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - button "get /api/admin/buyers" [ref=f1e609]
+          - generic [ref=f1e614] [cursor=pointer]:
+            - button "POST /api/admin/logistics-export Api Export" [ref=f1e615]:
+              - generic [ref=f1e616]: POST
+              - generic [ref=f1e617]:
+                - link "/api/admin/logistics-export" [ref=f1e619]:
+                  - /url: "#/operator/api_export_api_admin_logistics_export_post"
+                - generic [ref=f1e621]: Api Export
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - button "post /api/admin/logistics-export" [ref=f1e622]
+          - generic [ref=f1e627] [cursor=pointer]:
+            - button "GET /api/admin/logistics-export/latest Api Export Latest" [ref=f1e628]:
+              - generic [ref=f1e629]: GET
+              - generic [ref=f1e630]:
+                - link "/api/admin/logistics-export/latest" [ref=f1e632]:
+                  - /url: "#/operator/api_export_latest_api_admin_logistics_export_latest_get"
+                - generic [ref=f1e634]: Api Export Latest
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - button "get /api/admin/logistics-export/latest" [ref=f1e635]
+      - generic [ref=f1e639]:
+        - heading [level=3] [ref=f1e640] [cursor=pointer]:
+          - link "partner API" [ref=f1e641]:
+            - /url: "#/partner%20API"
+          - button "Collapse operation" [expanded] [ref=f1e642]
+        - generic [ref=f1e646]:
+          - generic [ref=f1e649] [cursor=pointer]:
+            - button "GET /partner/v1/orders Partner Orders" [ref=f1e650]:
+              - generic [ref=f1e651]: GET
+              - generic [ref=f1e652]:
+                - link "/partner/v1/orders" [ref=f1e654]:
+                  - /url: "#/partner%20API/partner_orders_partner_v1_orders_get"
+                - generic [ref=f1e656]: Partner Orders
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - button "get /partner/v1/orders" [ref=f1e657]
+          - generic [ref=f1e662] [cursor=pointer]:
+            - button "GET /partner/v1/products Partner Products" [ref=f1e663]:
+              - generic [ref=f1e664]: GET
+              - generic [ref=f1e665]:
+                - link "/partner/v1/products" [ref=f1e667]:
+                  - /url: "#/partner%20API/partner_products_partner_v1_products_get"
+                - generic [ref=f1e669]: Partner Products
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - button "get /partner/v1/products" [ref=f1e670]
+          - generic [ref=f1e675] [cursor=pointer]:
+            - 'button "PUT /partner/v1/offers/{pid} Partner Offer" [ref=f1e676]':
+              - generic [ref=f1e677]: PUT
+              - generic [ref=f1e678]:
+                - 'link "/partner/v1/offers/{pid}" [ref=f1e680]':
+                  - /url: "#/partner%20API/partner_offer_partner_v1_offers__pid__put"
+                - generic [ref=f1e682]: Partner Offer
+            - generic "Copy path to clipboard":
+              - button "Copy path to clipboard"
+            - 'button "put /partner/v1/offers/{pid}" [ref=f1e683]'
+      - generic [ref=f1e687]:
+        - heading [level=3] [ref=f1e688] [cursor=pointer]:
+          - link "monitoring" [ref=f1e689]:
+            - /url: "#/monitoring"
+          - button "Collapse operation" [expanded] [ref=f1e690]
+        - generic [ref=f1e697] [cursor=pointer]:
+          - button "GET /api/metrics Api Metrics" [ref=f1e698]:
+            - generic [ref=f1e699]: GET
+            - generic [ref=f1e700]:
+              - link "/api/metrics" [ref=f1e702]:
+                - /url: "#/monitoring/api_metrics_api_metrics_get"
+              - generic [ref=f1e704]: Api Metrics
+          - generic "Copy path to clipboard":
+            - button "Copy path to clipboard"
+          - button "get /api/metrics" [ref=f1e705]
+    - generic [ref=f1e710]:
+      - heading [level=4] [ref=f1e711] [cursor=pointer]:
+        - button "Schemas" [expanded] [ref=f1e712]
+      - generic [ref=f1e716]:
+        - article [ref=f1e717]:
+          - generic [ref=f1e718]:
+            - button [ref=f1e719] [cursor=pointer]:
+              - strong [ref=f1e721]: Body_api_import_api_seller_products_import_post
+            - button "Expand all" [ref=f1e725] [cursor=pointer]
+            - strong [ref=f1e726]: object
+        - article [ref=f1e727]:
+          - generic [ref=f1e728]:
+            - button [ref=f1e729] [cursor=pointer]:
+              - strong [ref=f1e731]: CartItem
+            - button "Expand all" [ref=f1e735] [cursor=pointer]
+            - strong [ref=f1e736]: object
+        - article [ref=f1e737]:
+          - generic [ref=f1e738]:
+            - button [ref=f1e739] [cursor=pointer]:
+              - strong [ref=f1e741]: CheckoutIn
+            - button "Expand all" [ref=f1e745] [cursor=pointer]
+            - strong [ref=f1e746]: object
+        - article [ref=f1e747]:
+          - generic [ref=f1e748]:
+            - button [ref=f1e749] [cursor=pointer]:
+              - strong [ref=f1e751]: HTTPValidationError
+            - button "Expand all" [ref=f1e755] [cursor=pointer]
+            - strong [ref=f1e756]: object
+        - article [ref=f1e757]:
+          - generic [ref=f1e758]:
+            - button [ref=f1e759] [cursor=pointer]:
+              - strong [ref=f1e761]: InquiryIn
+            - button "Expand all" [ref=f1e765] [cursor=pointer]
+            - strong [ref=f1e766]: object
+        - article [ref=f1e767]:
+          - generic [ref=f1e768]:
+            - button [ref=f1e769] [cursor=pointer]:
+              - strong [ref=f1e771]: LoginIn
+            - button "Expand all" [ref=f1e775] [cursor=pointer]
+            - strong [ref=f1e776]: object
+        - article [ref=f1e777]:
+          - generic [ref=f1e778]:
+            - button [ref=f1e779] [cursor=pointer]:
+              - strong [ref=f1e781]: ProductPatch
+            - button "Expand all" [ref=f1e785] [cursor=pointer]
+            - strong [ref=f1e786]: object
+        - article [ref=f1e787]:
+          - generic [ref=f1e788]:
+            - button [ref=f1e789] [cursor=pointer]:
+              - strong [ref=f1e791]: RefundIn
+            - button "Expand all" [ref=f1e795] [cursor=pointer]
+            - strong [ref=f1e796]: object
+        - article [ref=f1e797]:
+          - generic [ref=f1e798]:
+            - button [ref=f1e799] [cursor=pointer]:
+              - strong [ref=f1e801]: SellerReg
+            - button "Expand all" [ref=f1e805] [cursor=pointer]
+            - strong [ref=f1e806]: object
+        - article [ref=f1e807]:
+          - generic [ref=f1e808]:
+            - button [ref=f1e809] [cursor=pointer]:
+              - strong [ref=f1e811]: ValidationError
+            - button "Expand all" [ref=f1e815] [cursor=pointer]
+            - strong [ref=f1e816]: object

@@ -1,0 +1,53 @@
+- generic [active] [ref=f13e1]:
+  - banner [ref=f13e2]:
+    - link "WholeCart" [ref=f13e3] [cursor=pointer]:
+      - /url: /c/nataraj-916b49/
+    - navigation [ref=f13e4]:
+      - link "Settings" [ref=f13e5] [cursor=pointer]:
+        - /url: /c/nataraj-916b49/operator/settings
+      - link "Sellers" [ref=f13e6] [cursor=pointer]:
+        - /url: /c/nataraj-916b49/operator/sellers
+      - link "Logistics export" [ref=f13e7] [cursor=pointer]:
+        - /url: /c/nataraj-916b49/operator/export
+      - link "Brief" [ref=f13e8] [cursor=pointer]:
+        - /url: /c/nataraj-916b49/docs/brief
+      - link "Design doc" [ref=f13e9] [cursor=pointer]:
+        - /url: /c/nataraj-916b49/docs/design
+      - link "Release notes" [ref=f13e10] [cursor=pointer]:
+        - /url: /c/nataraj-916b49/docs/release-notes
+      - link "API" [ref=f13e11] [cursor=pointer]:
+        - /url: /c/nataraj-916b49/api-docs
+      - generic [ref=f13e12]: Marketplace Operations
+      - link "Log out" [ref=f13e13] [cursor=pointer]:
+        - /url: /c/nataraj-916b49/logout
+  - main [ref=f13e14]:
+    - heading "Marketplace settings" [level=1] [ref=f13e15]
+    - paragraph [ref=f13e16]: "Active pilot OPS-14: buyer3 (शर्मा भोजनालय) has free delivery until 31 Oct 2026. Ends automatically."
+    - generic [ref=f13e17]:
+      - generic [ref=f13e18]:
+        - text: Same-day cut-off time
+        - textbox "Same-day cut-off time" [ref=f13e19]: 10:00
+      - generic [ref=f13e20]:
+        - text: Cancellation window (minutes)
+        - textbox "Cancellation window (minutes)" [ref=f13e21]: "5"
+      - generic [ref=f13e22]:
+        - text: Orders per delivery slot
+        - textbox "Orders per delivery slot" [ref=f13e23]: "5"
+      - generic [ref=f13e24]:
+        - text: Minimum order per seller (₹)
+        - textbox "Minimum order per seller (₹)" [ref=f13e25]: "2000"
+      - generic [ref=f13e26]:
+        - text: Free delivery from (₹)
+        - textbox "Free delivery from (₹)" [ref=f13e27]: "3000"
+      - generic [ref=f13e28]:
+        - text: Delivery fee (₹, before tax)
+        - textbox "Delivery fee (₹, before tax)" [ref=f13e29]: "100"
+      - group "Store clock (testing aid)" [ref=f13e30]:
+        - generic [ref=f13e32]:
+          - radio "Real time" [checked] [ref=f13e33]
+          - text: Real time
+        - generic [ref=f13e34]:
+          - radio "Fixed at" [ref=f13e35]
+          - text: Fixed at
+        - textbox "2026-10-05T09:59:59" [ref=f13e36]
+      - button "Save settings" [ref=f13e37] [cursor=pointer]

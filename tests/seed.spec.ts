@@ -1,7 +1,8 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('Test group', () => {
-  test('seed', async ({ page }) => {
-    // generate code here.
+test.describe('Seed', () => {
+  test('WholeCart login is reachable', async ({ page }) => {
+    await page.goto('/login');
+    await expect(page).toHaveURL(/\/login(?:[?#]|$)/);
   });
 });
