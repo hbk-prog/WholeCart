@@ -1,8 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('Seed', () => {
-  test('WholeCart login is reachable', async ({ page }) => {
-    await page.goto('/login');
-    await expect(page).toHaveURL(/\/login(?:[?#]|$)/);
-  });
+test('recheck: login page renders on WholeCart', async ({ page }) => {
+  await page.goto('/login');
+  await expect(page.getByRole('heading', { name: 'Log in' })).toBeVisible();
 });

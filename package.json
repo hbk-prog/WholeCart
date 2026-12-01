@@ -3,7 +3,11 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test": "playwright test",
+    "test:list": "playwright test --list",
+    "build": "tsc --noEmit"
+  },
   "keywords": [],
   "type": "commonjs",
   "devDependencies": {
