@@ -1,0 +1,378 @@
+- generic [active] [ref=f2e1]:
+  - banner [ref=f2e2]:
+    - link "WholeCart" [ref=f2e3] [cursor=pointer]:
+      - /url: /c/nataraj-916b49/
+    - navigation [ref=f2e4]:
+      - link "Brief" [ref=f2e5] [cursor=pointer]:
+        - /url: /c/nataraj-916b49/docs/brief
+      - link "Design doc" [ref=f2e6] [cursor=pointer]:
+        - /url: /c/nataraj-916b49/docs/design
+      - link "Release notes" [ref=f2e7] [cursor=pointer]:
+        - /url: /c/nataraj-916b49/docs/release-notes
+      - link "API" [ref=f2e8] [cursor=pointer]:
+        - /url: /c/nataraj-916b49/api-docs
+  - main [ref=f2e9]:
+    - generic [ref=f2e10]:
+      - 'heading "WholeCart: functional design document" [level=1] [ref=f2e11]'
+      - paragraph [ref=f2e12]:
+        - text: Version 1.0 · Marketplace release · ref WC-FDD-1.0-dc07. This document is the specification for the system you are testing. Approved changes made after it was written are in the
+        - link "release notes" [ref=f2e13] [cursor=pointer]:
+          - /url: /c/nataraj-916b49/docs/release-notes
+        - text: .
+      - heading "1. Overview" [level=2] [ref=f2e14]
+      - paragraph [ref=f2e15]: WholeCart is a B2B marketplace where restaurants (buyers) order food, drinks and supplies from several sellers. One checkout can contain products from several sellers; it is split into one sub-order per seller. Operators run the marketplace. Prices are in rupees.
+      - table [ref=f2e16]:
+        - rowgroup [ref=f2e17]:
+          - row [ref=f2e18]:
+            - columnheader "Role" [ref=f2e19]
+            - columnheader "Can do" [ref=f2e20]
+        - rowgroup [ref=f2e21]:
+          - row [ref=f2e22]:
+            - cell "Buyer" [ref=f2e23]
+            - cell "Browse and search, cart, checkout, cancel, change slot, redelivery, reorder, refunds and exchanges, invoices, monthly statements, inquiries" [ref=f2e24]
+          - row [ref=f2e25]:
+            - cell "Seller" [ref=f2e26]
+            - cell "Accept, ship, deliver, mark delivery failed, cancel; manage products and stock (screen, CSV import, partner API); approve or reject refund and exchange requests" [ref=f2e27]
+          - row [ref=f2e28]:
+            - cell "Operator" [ref=f2e29]
+            - cell "Marketplace settings, seller approval, logistics export" [ref=f2e30]
+      - paragraph [ref=f2e31]: "Existing features (in production before this release): buyer login, catalogue, cart, checkout and order history for WholeCart Direct products, operator settings. New in this release: third-party sellers, cancellation, slot change, redelivery, refunds and exchanges, invoices, statements, inquiries, seller screens, CSV import, partner API, logistics export."
+      - heading "2. Business rules" [level=2] [ref=f2e32]
+      - table [ref=f2e33]:
+        - rowgroup [ref=f2e34]:
+          - row [ref=f2e35]:
+            - columnheader "ID" [ref=f2e36]
+            - columnheader "Rule" [ref=f2e37]
+        - rowgroup [ref=f2e38]:
+          - row [ref=f2e39]:
+            - cell "BR-01" [ref=f2e40]
+            - cell "Stock is held in pieces. A case contains the product's case size in pieces. An order can never take more pieces than are in stock, including when two buyers order at the same moment." [ref=f2e41]
+          - row [ref=f2e42]:
+            - cell "BR-02" [ref=f2e43]
+            - cell "Products with no stock are never shown in the catalogue or in search results." [ref=f2e44]
+          - row [ref=f2e45]:
+            - cell "BR-03" [ref=f2e46]
+            - cell "Quantity per cart line is 1 to 99." [ref=f2e47]
+          - row [ref=f2e48]:
+            - cell "BR-04" [ref=f2e49]
+            - cell "The minimum order is ₹1,500 net (before tax) per seller in the checkout." [ref=f2e50]
+          - row [ref=f2e51]:
+            - cell "BR-05" [ref=f2e52]
+            - 'cell "Delivery slots: 08:00–11:00, 11:00–14:00, 14:00–17:00, 17:00–20:00, bookable for today and the next 7 days. Each slot takes at most 5 orders (operator setting)." [ref=f2e53]'
+          - row [ref=f2e54]:
+            - cell "BR-06" [ref=f2e55]
+            - cell "Same-day delivery is available only for the 14:00–17:00 and 17:00–20:00 slots, and only for orders placed before the cut-off time (10:00; operator setting)." [ref=f2e56]
+          - row [ref=f2e57]:
+            - cell "BR-07" [ref=f2e58]
+            - 'cell "Tax: each product is taxed at 5% or 18%. On orders and invoices, tax is calculated per tax rate on the summed net value of all lines at that rate, rounded half-up to the paisa once per rate." [ref=f2e59]'
+          - row [ref=f2e60]:
+            - cell "BR-08" [ref=f2e61]
+            - 'cell "Delivery fee: ₹100 plus 18% tax for each seller sub-order whose net value is below ₹3,000. On the invoice the fee appears as its own line." [ref=f2e62]'
+          - row [ref=f2e63]:
+            - cell "BR-09" [ref=f2e64]
+            - 'cell "Order numbers look like WC-01005-2: the checkout number, then the seller sub-order index." [ref=f2e65]'
+          - row [ref=f2e66]:
+            - cell "BR-10" [ref=f2e67]
+            - cell "Submitting the same checkout twice (for example a double-click) creates one order, not two." [ref=f2e68]
+          - row [ref=f2e69]:
+            - cell "BR-11" [ref=f2e70]
+            - cell "Buyers can cancel a sub-order within 5 minutes of placing it, up to and including 5 minutes 0 seconds, provided it has not shipped. Cancelled orders stay in the history with status Cancelled and their stock is returned." [ref=f2e71]
+          - row [ref=f2e72]:
+            - cell "BR-12" [ref=f2e73]
+            - cell "When a seller cancels an order, the buyer sees status Cancelled immediately." [ref=f2e74]
+          - row [ref=f2e75]:
+            - cell "BR-13" [ref=f2e76]
+            - 'cell "Order statuses: placed → accepted → shipped → delivered, or shipped → delivery failed → redelivery requested → shipped. Placed and accepted orders can be cancelled." [ref=f2e77]'
+          - row [ref=f2e78]:
+            - cell "BR-14" [ref=f2e79]
+            - cell "After a failed delivery the buyer requests redelivery by choosing a new slot. The slot must follow BR-05 and BR-06." [ref=f2e80]
+          - row [ref=f2e81]:
+            - cell "BR-15" [ref=f2e82]
+            - cell "The buyer can change the delivery slot until the order ships, following BR-05 and BR-06." [ref=f2e83]
+          - row [ref=f2e84]:
+            - cell "BR-16" [ref=f2e85]
+            - cell "Reorder adds every line of a past order to the cart, however many times it is used." [ref=f2e86]
+          - row [ref=f2e87]:
+            - cell "BR-17" [ref=f2e88]
+            - cell "Refunds and exchanges are for delivered orders only. Full refund covers all lines; partial covers chosen lines and quantities. The total quantity refunded or exchanged on a line can never exceed the quantity ordered." [ref=f2e89]
+          - row [ref=f2e90]:
+            - cell "BR-18" [ref=f2e91]
+            - cell "Refund amounts include the tax paid on the refunded quantities. An exchange sends replacement goods and returns no money. The seller approves or rejects each request." [ref=f2e92]
+          - row [ref=f2e93]:
+            - cell "BR-19" [ref=f2e94]
+            - cell "An invoice is issued when an order is delivered. It shows the seller's name and GSTIN, the buyer's name, GSTIN and address, every line, tax by rate (BR-07), the delivery fee line (BR-08) and the total, which equals the order total." [ref=f2e95]
+          - row [ref=f2e96]:
+            - cell "BR-20" [ref=f2e97]
+            - cell "The monthly statement lists the buyer's orders delivered in that month, minus approved refunds. Cancelled orders are not included." [ref=f2e98]
+          - row [ref=f2e99]:
+            - cell "BR-21" [ref=f2e100]
+            - cell "Buyers can only see their own orders, invoices and statements. Sellers can only see their own orders." [ref=f2e101]
+          - row [ref=f2e102]:
+            - cell "BR-22" [ref=f2e103]
+            - cell "Catalogue prices exclude tax. Checkout shows tax and the delivery fee per seller." [ref=f2e104]
+          - row [ref=f2e105]:
+            - cell "BR-23" [ref=f2e106]
+            - cell "Settings changed by the operator take effect immediately." [ref=f2e107]
+          - row [ref=f2e108]:
+            - cell "BR-24" [ref=f2e109]
+            - cell "Operators can fix the store clock to a given time, to make time-based rules testable. Real time is the default." [ref=f2e110]
+      - heading "3. Integration" [level=2] [ref=f2e111]
+      - table [ref=f2e112]:
+        - rowgroup [ref=f2e113]:
+          - row [ref=f2e114]:
+            - columnheader "ID" [ref=f2e115]
+            - columnheader "Interface" [ref=f2e116]
+            - columnheader "Rule" [ref=f2e117]
+        - rowgroup [ref=f2e118]:
+          - row [ref=f2e119]:
+            - cell "IF-01" [ref=f2e120]
+            - cell "Product CSV import (seller)" [ref=f2e121]
+            - 'cell "Columns: sku, name, category, case_size, piece_price, case_price, tax_rate, stock. UTF-8. SKUs are unique within one seller; different sellers may use the same SKU. Valid rows are imported or updated by SKU; every invalid row is reported with its line number and reason. Nothing is dropped silently." [ref=f2e122]'
+          - row [ref=f2e123]:
+            - cell "IF-02" [ref=f2e124]
+            - cell "Logistics export (operator, also hourly)" [ref=f2e125]
+            - 'cell "UTF-8 CSV of accepted, shipped and redelivery-requested orders. Columns in this order: order_number, buyer_name, delivery_address, delivery_date, slot_start, slot_end, pieces." [ref=f2e126]'
+          - row [ref=f2e127]:
+            - cell "IF-03" [ref=f2e128]
+            - cell [ref=f2e129]:
+              - text: Partner API (seller systems,
+              - code [ref=f2e130]: X-Api-Key
+              - text: )
+            - 'cell "GET /partner/v1/orders returns 20 orders per page; reading every page returns each of the seller''s orders exactly once. PUT /partner/v1/offers/{id} updates price and stock." [ref=f2e131]'
+      - heading "4. Non-functional requirements" [level=2] [ref=f2e132]
+      - table [ref=f2e133]:
+        - rowgroup [ref=f2e134]:
+          - row [ref=f2e135]:
+            - columnheader "ID" [ref=f2e136]
+            - columnheader "Requirement" [ref=f2e137]
+        - rowgroup [ref=f2e138]:
+          - row [ref=f2e139]:
+            - cell "NF-01" [ref=f2e140]
+            - 'cell "Order submission: 95% of requests complete within 3 seconds with 30 buyers checking out at the same time." [ref=f2e141]'
+          - row [ref=f2e142]:
+            - cell "NF-02" [ref=f2e143]
+            - 'cell "Search: 95% of requests complete within 2 seconds." [ref=f2e144]'
+          - row [ref=f2e145]:
+            - cell "NF-03" [ref=f2e146]
+            - cell [ref=f2e147]:
+              - text: Your copy of the system accepts up to 50 requests per second; above that it returns HTTP 429. Monitoring figures are available at
+              - code [ref=f2e148]: /api/metrics
+              - text: .
+      - heading "5. Screens" [level=2] [ref=f2e149]
+      - heading "5.1 Cart" [level=3] [ref=f2e150]
+      - table [ref=f2e151]:
+        - rowgroup [ref=f2e152]:
+          - row [ref=f2e153]:
+            - columnheader "Element" [ref=f2e154]
+            - columnheader "Type" [ref=f2e155]
+            - columnheader "Rule" [ref=f2e156]
+        - rowgroup [ref=f2e157]:
+          - row [ref=f2e158]:
+            - cell "Product, unit, unit price" [ref=f2e159]
+            - cell "Text" [ref=f2e160]
+            - cell "One row per product and unit" [ref=f2e161]
+          - row [ref=f2e162]:
+            - cell "Quantity" [ref=f2e163]
+            - cell "Dropdown, 1–20" [ref=f2e164]
+            - cell "Changing it updates the line; larger quantities are added from the product page" [ref=f2e165]
+          - row [ref=f2e166]:
+            - cell "Line total, net total" [ref=f2e167]
+            - cell "Text" [ref=f2e168]
+            - cell "Before tax" [ref=f2e169]
+          - row [ref=f2e170]:
+            - cell "Proceed to checkout" [ref=f2e171]
+            - cell "Button" [ref=f2e172]
+            - cell "Hidden when the cart is empty" [ref=f2e173]
+      - img "Cart wireframe" [ref=f2e175]:
+        - generic [ref=f2e177]: Cart
+        - generic [ref=f2e178]:
+          - generic [ref=f2e179]: Product
+          - generic [ref=f2e180]: Unit
+          - generic [ref=f2e181]: Unit price
+          - generic [ref=f2e182]: Quantity
+          - generic [ref=f2e183]: Line total
+        - generic [ref=f2e184]: Royal Basmati Rice
+        - generic [ref=f2e185]: case
+        - generic [ref=f2e186]: ₹1,104.00
+        - generic [ref=f2e188]: "2"
+        - generic [ref=f2e190]: ₹2,208.00
+        - generic [ref=f2e191]: "Net total (excl. tax): ₹2,208.00"
+        - generic [ref=f2e193]: Proceed to checkout
+      - heading "5.2 Checkout" [level=3] [ref=f2e194]
+      - table [ref=f2e195]:
+        - rowgroup [ref=f2e196]:
+          - row [ref=f2e197]:
+            - columnheader "Element" [ref=f2e198]
+            - columnheader "Type" [ref=f2e199]
+            - columnheader "Rule" [ref=f2e200]
+        - rowgroup [ref=f2e201]:
+          - row [ref=f2e202]:
+            - cell "Summary per seller" [ref=f2e203]
+            - cell "Table" [ref=f2e204]
+            - cell "Net, tax, delivery fee including tax, total; then grand total" [ref=f2e205]
+          - row [ref=f2e206]:
+            - cell "Delivery date" [ref=f2e207]
+            - cell "Date picker" [ref=f2e208]
+            - cell "Today to today + 7" [ref=f2e209]
+          - row [ref=f2e210]:
+            - cell "Delivery slot" [ref=f2e211]
+            - cell "Radio buttons" [ref=f2e212]
+            - cell "Unavailable slots are disabled with the reason shown (BR-05, BR-06)" [ref=f2e213]
+          - row [ref=f2e214]:
+            - cell "Place order" [ref=f2e215]
+            - cell "Button" [ref=f2e216]
+            - 'cell "On success go to Order history with the message: \"Your order has been placed. Order number: {numbers}\"" [ref=f2e217]'
+      - img "Checkout wireframe" [ref=f2e219]:
+        - generic [ref=f2e221]: Checkout
+        - generic [ref=f2e222]:
+          - generic [ref=f2e223]: Seller
+          - generic [ref=f2e224]: Net
+          - generic [ref=f2e225]: Tax
+          - generic [ref=f2e226]: Delivery (incl. tax)
+          - generic [ref=f2e227]: Total
+        - generic [ref=f2e228]: FreshFarm Foods
+        - generic [ref=f2e229]: ₹2,208.00
+        - generic [ref=f2e230]: ₹110.40
+        - generic [ref=f2e231]: ₹118.00
+        - generic [ref=f2e232]: ₹2,436.40
+        - generic [ref=f2e233]: Delivery date
+        - generic [ref=f2e235]: 2026-10-06
+        - generic [ref=f2e237]: 08:00–11:00
+        - generic [ref=f2e239]: 14:00–17:00
+        - generic [ref=f2e241]: Place order
+      - heading "5.3 Order history" [level=3] [ref=f2e242]
+      - table [ref=f2e243]:
+        - rowgroup [ref=f2e244]:
+          - row [ref=f2e245]:
+            - columnheader "Element" [ref=f2e246]
+            - columnheader "Type" [ref=f2e247]
+            - columnheader "Rule" [ref=f2e248]
+        - rowgroup [ref=f2e249]:
+          - row [ref=f2e250]:
+            - cell "Order number, seller, placed, delivery slot, status, total" [ref=f2e251]
+            - cell "Columns" [ref=f2e252]
+            - cell "Newest first; cancelled orders stay listed" [ref=f2e253]
+          - row [ref=f2e254]:
+            - cell "View" [ref=f2e255]
+            - cell "Button" [ref=f2e256]
+            - cell "Opens the order" [ref=f2e257]
+          - row [ref=f2e258]:
+            - cell "Reorder" [ref=f2e259]
+            - cell "Button" [ref=f2e260]
+            - cell "BR-16" [ref=f2e261]
+      - img "Order history wireframe" [ref=f2e263]:
+        - generic [ref=f2e265]: Order history
+        - generic [ref=f2e266]:
+          - generic [ref=f2e267]: Order number
+          - generic [ref=f2e268]: Seller
+          - generic [ref=f2e269]: Placed
+          - generic [ref=f2e270]: Status
+          - generic [ref=f2e271]: Total
+        - generic [ref=f2e272]: WC-01005-1
+        - generic [ref=f2e273]: FreshFarm Foods
+        - generic [ref=f2e274]: 06 Oct 09:12
+        - generic [ref=f2e275]: placed
+        - generic [ref=f2e276]: ₹2,436.40
+        - generic [ref=f2e278]: View
+        - generic [ref=f2e280]: Reorder
+      - heading "5.4 Invoice" [level=3] [ref=f2e281]
+      - table [ref=f2e282]:
+        - rowgroup [ref=f2e283]:
+          - row [ref=f2e284]:
+            - columnheader "Element" [ref=f2e285]
+            - columnheader "Type" [ref=f2e286]
+            - columnheader "Rule" [ref=f2e287]
+        - rowgroup [ref=f2e288]:
+          - row [ref=f2e289]:
+            - cell "Seller name, Seller GSTIN" [ref=f2e290]
+            - cell "Text" [ref=f2e291]
+            - cell "Top left" [ref=f2e292]
+          - row [ref=f2e293]:
+            - cell "Buyer name, GSTIN, address" [ref=f2e294]
+            - cell "Text" [ref=f2e295]
+            - cell "Top centre" [ref=f2e296]
+          - row [ref=f2e297]:
+            - cell "Invoice date, order number" [ref=f2e298]
+            - cell "Text" [ref=f2e299]
+            - cell "Top right" [ref=f2e300]
+          - row [ref=f2e301]:
+            - cell "Lines" [ref=f2e302]
+            - cell "Table" [ref=f2e303]
+            - cell "Item, qty, unit price, net, tax rate, amount; then the delivery fee line (BR-08)" [ref=f2e304]
+          - row [ref=f2e305]:
+            - cell "Tax by rate, total" [ref=f2e306]
+            - cell "Text" [ref=f2e307]
+            - cell "BR-07; total equals the order total" [ref=f2e308]
+      - img "Invoice wireframe" [ref=f2e310]:
+        - generic [ref=f2e312]: Tax invoice INV-00012
+        - generic [ref=f2e313]: Seller
+        - generic [ref=f2e314]: FreshFarm Foods
+        - generic [ref=f2e315]: GSTIN 27AABCF5678D1Z2
+        - generic [ref=f2e316]: Buyer
+        - generic [ref=f2e317]: Spice Route Kitchen
+        - generic [ref=f2e318]: GSTIN 30AAFCS1111A1Z1
+        - generic [ref=f2e319]: Date 2026-10-06
+        - generic [ref=f2e320]: Order WC-01005-1
+        - generic [ref=f2e321]: Royal Basmati Rice (case) × 2 … 5% … ₹2,318.40
+        - generic [ref=f2e322]: Delivery fee … 18% … ₹118.00
+        - generic [ref=f2e323]: Total ₹2,436.40
+      - heading "5.5 Seller order list" [level=3] [ref=f2e324]
+      - table [ref=f2e325]:
+        - rowgroup [ref=f2e326]:
+          - row [ref=f2e327]:
+            - columnheader "Element" [ref=f2e328]
+            - columnheader "Type" [ref=f2e329]
+            - columnheader "Rule" [ref=f2e330]
+        - rowgroup [ref=f2e331]:
+          - row [ref=f2e332]:
+            - cell "Order number, buyer" [ref=f2e333]
+            - cell "Columns" [ref=f2e334]
+            - cell "Newest first" [ref=f2e335]
+          - row [ref=f2e336]:
+            - cell "Requested delivery date" [ref=f2e337]
+            - cell "Column" [ref=f2e338]
+            - cell "The date the buyer chose" [ref=f2e339]
+          - row [ref=f2e340]:
+            - cell "Status, total" [ref=f2e341]
+            - cell "Columns" [ref=f2e342]
+            - cell [ref=f2e343]
+          - row [ref=f2e344]:
+            - cell "Actions" [ref=f2e345]
+            - cell "Buttons" [ref=f2e346]
+            - cell "Only the actions valid for the order's status (BR-13)" [ref=f2e347]
+      - img "Seller order list wireframe" [ref=f2e349]:
+        - generic [ref=f2e351]: Orders
+        - generic [ref=f2e352]:
+          - generic [ref=f2e353]: Order number
+          - generic [ref=f2e354]: Buyer
+          - generic [ref=f2e355]: Delivery slot
+          - generic [ref=f2e356]: Status
+          - generic [ref=f2e357]: Actions
+        - generic [ref=f2e358]: WC-01005-1
+        - generic [ref=f2e359]: Spice Route Kitchen
+        - generic [ref=f2e360]: 06 Oct 14:00–17:00
+        - generic [ref=f2e361]: placed
+        - generic [ref=f2e363]: Accept
+        - generic [ref=f2e365]: Cancel
+      - heading "6. Test accounts" [level=2] [ref=f2e366]
+      - paragraph [ref=f2e367]:
+        - text: "Password for every account:"
+        - code [ref=f2e368]: Test@123
+        - text: ". Buyers:"
+        - code [ref=f2e369]: buyer1
+        - text: (Spice Route Kitchen),
+        - code [ref=f2e370]: buyer2
+        - text: (Café Dosa Corner),
+        - code [ref=f2e371]: buyer3
+        - text: "(शर्मा भोजनालय). Sellers:"
+        - code [ref=f2e372]: seller1
+        - text: (WholeCart Direct),
+        - code [ref=f2e373]: seller2
+        - text: (FreshFarm Foods),
+        - code [ref=f2e374]: seller3
+        - text: "(Coastal Beverages). Operator:"
+        - code [ref=f2e375]: operator
+        - text: . The API reference is at
+        - link "/api-docs" [ref=f2e376] [cursor=pointer]:
+          - /url: /c/nataraj-916b49/api-docs
+        - text: .
